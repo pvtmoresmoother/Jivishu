@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Flow 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family: Arial, sans-serif;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at top left, #ffb3c6, transparent 40%),
+    radial-gradient(circle at bottom right, #ffc2d1, transparent 40%),
+    linear-gradient(135deg,#ffd6e0,#ffb3c6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.heart{
+  position:fixed;
+  color:#ff4d6d;
+  font-size:18px;
+  animation: float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+
+.box{
+  background:white;
+  padding:20px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(0,0,0,0.2);
+  width:90%;
+  max-width:350px;
+}
+
+h2{margin:10px 0 5px;}
+p{font-size:15px;}
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:25px;
+  font-size:15px;
+  cursor:pointer;
+  margin:10px;
+  transition: opacity 0.3s;
+}
+#msg, #msgAadi{
+  margin-top:15px;
+  font-size:14px;
+  min-height:50px;
+  white-space:pre-line;
+}
+</style>
+</head>
+<body>
+
+<!-- MAIN PAGE -->
+<div class="box" id="mainPage">
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Love Gif" style="width:100%;border-radius:12px;">
+  <h2>Soory Jivishu....for battemizi....with my radha/princess/my cutie 😭😭🥺🥺</h2>
+  <button id="aadi" style="background:#ff4d6d;color:white;">Aadi</button>
+  <button id="friends" style="background:#6c8cff;color:white;">Friends</button>
+  <button id="both" style="background:#ffd166;color:#333;">Both</button>
+  <div id="msg"></div>
+</div>
+
+<!-- AADI PAGE -->
+<div class="box" id="aadiPage" style="display:none">
+  <h2>Aadi Options</h2>
+  <button id="studyBtn" style="background:#8aff8a;color:#333;">Ab padhle?</button>
+  <div id="msgAadi"></div>
+  <div id="nextButtons" style="margin-top:15px;"></div>
+</div>
+
+<script>
+// Beep sound
+const beep = new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=");
+
+// Typing animation
+function typeText(text, elementId="msg"){
+  const box = document.getElementById(elementId);
+  box.innerHTML="";
+  let i=0;
+  const t=setInterval(()=>{
+    if(text.charAt(i)==='\n'){ box.innerHTML+="<br>"; }
+    else{ box.innerHTML+=text.charAt(i); }
+    i++;
+    if(i>=text.length) clearInterval(t);
+  },40);
+}
+
+// Vibration
+function vibrate(){
+  if(navigator.vibrate) navigator.vibrate([200,100,200]);
+}
+
+// Cooldown all buttons
+function cooldownAll(buttons, seconds=2){
+  buttons.forEach(b=>{
+    b.disabled=true;
+    b.style.opacity=0.6;
+  });
+  setTimeout(()=>{
+    buttons.forEach(b=>{
+      b.disabled=false;
+      b.style.opacity=1;
+    });
+  },seconds*1000);
+}
+
+// MAIN BUTTONS
+const mainButtons = [document.getElementById("aadi"), document.getElementById("friends"), document.getElementById("both")];
+
+document.getElementById("aadi").onclick = ()=>{
+  cooldownAll(mainButtons);
+  vibrate(); beep.play();
+  typeText(`Please deactivate the account 🥺\nab miss u 😭😭`);
+  document.getElementById("mainPage").style.display="none";
+  document.getElementById("aadiPage").style.display="block";
+};
+
+document.getElementById("friends").onclick = ()=>{
+  cooldownAll(mainButtons);
+  vibrate(); beep.play();
+  typeText(`pls block me 😞\nsorry for my mindset...\ngood bye jivuuu.....`);
+};
+
+const both=document.getElementById("both");
+both.addEventListener("mouseover", ()=>{
+  cooldownAll(mainButtons);
+  moveBoth();
+});
+both.addEventListener("click", ()=>{
+  cooldownAll(mainButtons);
+  moveBoth();
+});
+function moveBoth(){
+  vibrate(); beep.play();
+  both.style.left=Math.random()*220+"px";
+  both.style.top=Math.random()*120+"px";
+  typeText("Choose 1 option 😤\nAadi or Friends");
+}
+
+// AADI PAGE BUTTON FLOW
+const studyBtn = document.getElementById("studyBtn");
+const nextDiv = document.getElementById("nextButtons");
+let studyClicked = false; // Study button can only work once
+
+studyBtn.onclick = ()=>{
+  if(studyClicked) return;
+  studyClicked = true;
+
+  cooldownAll([studyBtn]);
+  vibrate(); beep.play();
+  typeText("🎉 Great! Ab padhle! 📚🥰", "msgAadi");
+
+  nextDiv.innerHTML=""; // clear previous buttons if any
+
+  // 2 sec later → Test + Study buttons appear
+  setTimeout(()=>{
+    createButton("Test","#ff99cc","https://share.google/OrTkFdv2CS7gEUe3b"); // Test link
+    createButton("Study","#99ccff");
+  },2000);
+}
+
+// Create dynamic buttons
+function createButton(name,color,link=null){
+  const btn = document.createElement("button");
+  btn.innerText = name;
+  btn.style.background=color;
+  btn.style.color="#fff";
+  nextDiv.appendChild(btn);
+
+  btn.onclick = ()=>{
+    const visibleBtns = Array.from(nextDiv.getElementsByTagName("button"));
+    cooldownAll(visibleBtns.concat([studyBtn]));
+    vibrate(); beep.play();
+
+    if(name==="Study"){
+      if(nextDiv.dataset.studyDone) return;
+      nextDiv.dataset.studyDone = true;
+
+      // 1s → PW, 2s → NextToppers, 3s → Ur Choice Jivu 😍
+      setTimeout(()=>createLinkButton("PW","#ff6666","https://youtube.com/@alakhsir-class9.10?si=m4w4AFIs2Ym1tawQ"),1000);
+      setTimeout(()=>createLinkButton("NextToppers","#66ff66","https://youtube.com/@nexttoppers23?si=UlO1Y1nJ0lvt1bDs"),2000);
+      setTimeout(()=>createLinkButton("Ur Choice Jivu 😍","#6666ff","https://youtube.com"),3000);
+
+    } else if(name==="Test" && link){
+      // Remove Study inner buttons
+      nextDiv.dataset.studyDone = false;
+      Array.from(nextDiv.children).forEach(c=>{
+        if(c.innerText=="PW" || c.innerText=="NextToppers" || c.innerText.includes("Ur Choice")) c.remove();
+      });
+      window.open(link,"_blank");
+      typeText(`You clicked ${name} ❤️`, "msgAadi");
+    } else {
+      typeText(`You clicked ${name} ❤️`, "msgAadi");
+    }
+  }
+}
+
+// Create button that opens link
+function createLinkButton(name,color,link){
+  const btn = document.createElement("button");
+  btn.innerText = name;
+  btn.style.background=color;
+  btn.style.color="#fff";
+  nextDiv.appendChild(btn);
+
+  btn.onclick = ()=>{
+    cooldownAll(Array.from(nextDiv.getElementsByTagName("button")).concat([studyBtn]));
+    vibrate(); beep.play();
+    window.open(link,"_blank");
+  }
+}
+
+// Floating hearts
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+</body>
+</html>
